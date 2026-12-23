@@ -1,0 +1,2168 @@
+[
+  {
+    "case_id": "C002",
+    "name": "Parity Multisig",
+    "date": "2017-11-09",
+    "patterns": [
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 4501735,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 4501735,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2017-11/Parity_kill_exp.sol",
+    "local": "benchmark/dfhl_pocs/2017-11/Parity_kill_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On November 8, 2017, a user called 'devops199' accidentally exploited a vulnerability in Parity's multi-sig wallet library contract by calling initWallet then kill(), permanently disabling over 500 multi-sig wallets containing approximately 500,000 ETH. The library lacked protection against reinitialization and destruction by non-owners."
+  },
+  {
+    "case_id": "C005",
+    "name": "SpankChain",
+    "date": "2018-10-07",
+    "patterns": [
+      "RE04"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 6467247,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 6467247,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2018-10/SpankChain_exp.sol",
+    "local": "benchmark/dfhl_pocs/2018-10/SpankChain_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "SpankChain payment channel hub was exploited via a reentrancy vulnerability on October 6, 2018. An attacker created a malicious token contract masquerading as an ERC20, with a transfer function that called back into the payment channel contract multiple times, draining approximately 165.38 ETH (~$38,000). The attacker returned the stolen funds after negotiation."
+  },
+  {
+    "case_id": "C021",
+    "name": "Pickle",
+    "date": "2020-11-22",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 11303122,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 11303122,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2020-11/Pickle_exp.sol",
+    "local": "benchmark/dfhl_pocs/2020-11/Pickle_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Pickle's ControllerV4.swapExactJarForJar function lacked jar whitelisting, allowing an attacker to create fake jars and siphon 19.76M DAI from the pDAI jar via missing input validation."
+  },
+  {
+    "case_id": "C032",
+    "name": "Spartan",
+    "date": "2021-05-02",
+    "patterns": [
+      "TA01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 7048832,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 7048832,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-05/Spartan_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-05/Spartan_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On May 1, 2021, Spartan Protocol on BSC suffered the first flashloan attack on the chain, losing $30M. An attacker obtained a 100k WBNB flashloan, inflated the liquidity pool's asset balance through multiple transactions, then burned pool tokens to withdraw an unfair share because the contract checked current balance instead of cached balance."
+  },
+  {
+    "case_id": "C033",
+    "name": "ValueDefi",
+    "date": "2021-05-05",
+    "patterns": [
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 7223029,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 7223029,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-05/ValueDefi_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-05/ValueDefi_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "ValueDefi's vSwap pool on BSC was exploited via reinitialization vulnerability in access control. Attacker re-initialized pool, set themselves as operator, called governanceRecoverUnsupported() to drain 10,839.16 vBWAP/BUSD LP tokens and associated collateral."
+  },
+  {
+    "case_id": "C035",
+    "name": "Rari Capital",
+    "date": "2021-05-08",
+    "patterns": [
+      "AC03"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": 12394009,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 12394009,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-05/RariCapital_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-05/RariCapital_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On May 8, 2021, attacker exploited Rari's ibETH integration; using dYdX flashloan and ibETH.work's arbitrary call capability, attacker artificially inflated ibETH.totalETH() to withdraw more ETH than deposited, draining ~$11M from Rari's Ethereum Pool."
+  },
+  {
+    "case_id": "C042",
+    "name": "88mph",
+    "date": "2021-06-07",
+    "patterns": [
+      "IV01",
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 12516705,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 12516705,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-06/88mph_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-06/88mph_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A critical initialization bug in the 88mph NFT contract allowed anyone to call initialize() multiple times, enabling arbitrary contract owner takeover and unrestricted NFT minting. An attacker could have stolen all underlying assets by minting/burning user NFTs. Reported via Immunefi with $42,069 bounty; 88mph patched within 2 hours."
+  },
+  {
+    "case_id": "C046",
+    "name": "xWin Finance",
+    "date": "2021-06-25",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 8589725,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 8589725,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-06/xWin_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-06/xWin_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A flashloan attacker exploited invalid slippage control logic in xWin's reward distribution system, which did not properly validate transaction slippage limits. The attacker obtained a flashloan of 76,000 BNB, manipulated the swap price, and extracted 303,998 XWIN tokens by exploiting the broken slippage validation in the _swapBNBToTokens function."
+  },
+  {
+    "case_id": "C063",
+    "name": "DAO Maker Vesting",
+    "date": "2021-09-04",
+    "patterns": [
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 13155320,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 13155320,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-09/DaoMaker_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-09/DaoMaker_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On September 4, 2021, DAO Maker's vesting contracts were exploited via an unauthenticated init() function allowing contract reset and ownership claim. The attacker used emergencyExit() to extract ~$4M from vesting contracts for DERC, CPD, CAPS, and SHO."
+  },
+  {
+    "case_id": "C064",
+    "name": "NowSwap",
+    "date": "2021-09-15",
+    "patterns": [
+      "TA03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 13225516,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 13225516,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2021-09/NowSwap_exp.sol",
+    "local": "benchmark/dfhl_pocs/2021-09/NowSwap_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "NowSwap DEX on Ethereum was exploited on September 15, 2021 when K constant value mismatch (updated in 2 of 3 code locations during upgrade) allowed attacker to swap 1 wei for 98% of pool reserves."
+  },
+  {
+    "case_id": "C077",
+    "name": "Qubit",
+    "date": "2022-01-28",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 14090169,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 14090169,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-01/Qubit_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-01/Qubit_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On January 27-28, 2022 an attacker drained $80 million from Qubit Finance's QBridge cross-chain bridge by calling the deposit function with a zero address token and no ETH, exploiting improper use of call() instead of SafeERC20 verification to bypass input validation. The attacker minted 77,162 qXETH and borrowed $37.6M in wETH, $28.5M in BTC-B, and stablecoins."
+  },
+  {
+    "case_id": "C079",
+    "name": "Meter",
+    "date": "2022-02-06",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "moonriver",
+    "fork_block": 1442490,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "moonriver",
+        "block": 1442490,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-02/Meter_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-02/Meter_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On February 5-6, 2022, Meter's bridge was exploited via missing validation on an alternative deposit function variant. Attacker called the function directly with arbitrary amounts, draining $4.4M from Meter and causing $3.3M cascading loss in Hundred Finance collateral pools."
+  },
+  {
+    "case_id": "C092",
+    "name": "One Ring Finance",
+    "date": "2022-03-21",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "fantom",
+    "fork_block": 34041499,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "fantom",
+        "block": 34041499,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-03/OneRing_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-03/OneRing_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "One Ring Finance was exploited via flash loan price manipulation when the protocol's LP token price calculation lacked time-weighted averaging. The attacker pre-positioned assets through Celer Network's cBridge and deployed a contract to drain liquidity."
+  },
+  {
+    "case_id": "C108",
+    "name": "Gym Network",
+    "date": "2022-06-08",
+    "patterns": [
+      "AC06"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 18501049,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 18501049,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-06/Gym_2_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-06/Gym_2_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "GYM Network deployed a new contract function on June 6, 2022. On June 8, attacker exploited missing caller verification in depositFromOtherContract() to create deposit records without actually transferring tokens, inflating balance and draining approximately 2,475.91 WBNB (~$716K). Funds were laundered through Tornado Cash."
+  },
+  {
+    "case_id": "C110",
+    "name": "Omni",
+    "date": "2022-07-10",
+    "patterns": [
+      "RE02"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 15114361,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 15114361,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-07/Omni_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-07/Omni_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 10, 2022, Omni, an NFT money market, was exploited via reentrancy across two functions lacking reentrancy guards and not following the checks-effects-interactions pattern. The attacker used NFTs as collateral to borrow ETH, then cleared the debt at the reentrancy point, making the borrowing bad debt and removing the need to repay, stealing 1,300 ETH in testing funds."
+  },
+  {
+    "case_id": "C111",
+    "name": "LPC",
+    "date": "2022-07-25",
+    "patterns": [
+      "TA02"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 19852596,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 19852596,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-07/LPC_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-07/LPC_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "LPC's _transfer function incorrectly calculated balances when sender and recipient addresses were the same. Attackers used a flashloan to exploit this logic error and extract value."
+  },
+  {
+    "case_id": "C112",
+    "name": "Reaper Farm",
+    "date": "2022-08-01",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "fantom",
+    "fork_block": 44045899,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "fantom",
+        "block": 44045899,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-08/ReaperFarm_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-08/ReaperFarm_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "ReaperVaultV2 contract's withdraw function failed to validate vault share ownership. Attackers exploited this access control flaw to destroy other users' vault shares and withdraw tokens from multiple vaults."
+  },
+  {
+    "case_id": "C116",
+    "name": "Transit Swap",
+    "date": "2022-10-02",
+    "patterns": [
+      "IV02",
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 21816545,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 21816545,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-10/TransitSwap_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-10/TransitSwap_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On 2022-10-02 an attacker exploited a missing payer check in Transit Swap's claimTokens function, pulling tokens from any wallet with an approval to the contract across Ethereum and BSC. Transit Swap lost $28.9 million; the attacker was traced and returned funds the following day."
+  },
+  {
+    "case_id": "C122",
+    "name": "Team Finance",
+    "date": "2022-10-27",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 15837893,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 15837893,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-10/TeamFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-10/TeamFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Team Finance's migrate function, which moves locked LP positions from Uniswap v2 to v3, never validated that token and pair parameters matched the caller's lock. On 27 October 2022, an attacker locked a worthless token, then used another user's lock parameters to move that liquidity into an attacker-controlled v3 pair at a skewed price. Four locked projects lost ~$15.8M for $2,700 of attacker capital."
+  },
+  {
+    "case_id": "C125",
+    "name": "MooCAKECTX",
+    "date": "2022-11-07",
+    "patterns": [
+      "TA06"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 22832427,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 22832427,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2022-11/MooCAKECTX_exp.sol",
+    "local": "benchmark/dfhl_pocs/2022-11/MooCAKECTX_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On November 7, 2022, MooCAKECTX on BSC was exploited via a flashloan attack targeting the reward settlement logic, where the attacker borrowed 50,000 CAKE, pledged twice in the same transaction without reward settlement, and withdrew to profit approximately $143,921. The contract failed to settle previous rewards before reinvesting."
+  },
+  {
+    "case_id": "C138",
+    "name": "OmniEstate",
+    "date": "2023-01-17",
+    "patterns": [
+      "IV01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 24850696,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 24850696,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-01/OmniEstate_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-01/OmniEstate_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On January 17, 2023, the OMNI Real Estate Token (ORT) staking pool on BSC was exploited due to insufficient parameter validation. The StakingPool contract's _Check_reward function returned an incorrect value when durations was 0. An attacker invested 1 Wei with durations set to 0, bypassing verification, and repeatedly called withdrawAndClaim to extract 236 BNB (~$70.7K)."
+  },
+  {
+    "case_id": "C141",
+    "name": "dForce Lending",
+    "date": "2023-02-10",
+    "patterns": [
+      "RE03"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "arbitrum",
+    "fork_block": 59527633,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": 59527633,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-02/dForce_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-02/dForce_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "An attacker exploited read-only reentrancy in dForce's Curve vault integration on Arbitrum and Optimism. During asset withdrawal, the attacker called back into the protocol to manipulate Curve's virtual price and liquidate wstETH/ETH positions."
+  },
+  {
+    "case_id": "C146",
+    "name": "Revert Finance",
+    "date": "2023-02-20",
+    "patterns": [
+      "AC03",
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 16653389,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 16653389,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-02/RevertFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-02/RevertFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Revert Finance's V3Utils contract was exploited through an access control vulnerability allowing arbitrary code execution. Attackers transferred approved user funds by executing unauthorized contract calls, stealing approximately $29K before the team deployed a refund bot to recover all victim funds."
+  },
+  {
+    "case_id": "C148",
+    "name": "LaunchZone",
+    "date": "2023-02-27",
+    "patterns": [
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 26024419,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 26024419,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-02/LaunchZone_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-02/LaunchZone_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On February 27, 2023, LaunchZone on BSC suffered a $700,000 exploit via missing access control on the transferFrom() function in the Bscex SwapX contract. The attacker manipulated LZ token prices and executed arbitrary token transfers from liquidity pools."
+  },
+  {
+    "case_id": "C155",
+    "name": "Sentiment",
+    "date": "2023-04-04",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "arbitrum",
+    "fork_block": 77026912,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": 77026912,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-04/Sentiment_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-04/Sentiment_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On April 4, 2023, Sentiment on Arbitrum lost ~$1M due to reentrancy in integrated Balancer; attacker used flashloan price manipulation to drain funds. Sentiment recovered 90% ($900K+) within days through negotiation."
+  },
+  {
+    "case_id": "C158",
+    "name": "Paribus",
+    "date": "2023-04-11",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "arbitrum",
+    "fork_block": 79308097,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": 79308097,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-04/Paribus_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-04/Paribus_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Paribus was exploited through a reentrancy vulnerability in a Compound V2 fork, where the transfer occurred before storage updates. An attacker used flash loans and the reentrant redeem function to borrow against collateral twice, draining USDT, WBTC, and ETH."
+  },
+  {
+    "case_id": "C159",
+    "name": "MetaPoint",
+    "date": "2023-04-12",
+    "patterns": [
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 27264383,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 27264383,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-04/MetaPoint_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-04/MetaPoint_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "MetaPoint was exploited through a public approval function that allowed attackers to transfer all user assets. The attacker created bulk contracts to invoke the unrestricted approve function and drain maximum token amounts from user deposits."
+  },
+  {
+    "case_id": "C160",
+    "name": "Hundred Finance",
+    "date": "2023-04-15",
+    "patterns": [
+      "TA01",
+      "TA04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "optimism",
+    "fork_block": 90760765,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "optimism",
+        "block": 90760765,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-04/HundredFinance_2_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-04/HundredFinance_2_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On April 15, 2023, Hundred Finance was drained of $7.4M on Optimism via a flashloan-funded donation to an empty WBTC pool, exploiting rounding errors in exchange rate calculation."
+  },
+  {
+    "case_id": "C164",
+    "name": "Local Traders",
+    "date": "2023-05-24",
+    "patterns": [
+      "AC05"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 28460897,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 28460897,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-05/LocalTrader_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-05/LocalTrader_exp.sol",
+    "test_functions": [
+      "testExp"
+    ],
+    "description": "On May 23, 2023, Local Traders protocol on BSC was exploited when an attacker called an unprotected function (0xb5863c10) to become the contract owner, then manipulated token pricing to purchase LCT tokens at artificially low prices and resell them."
+  },
+  {
+    "case_id": "C167",
+    "name": "Sturdy V1",
+    "date": "2023-06-12",
+    "patterns": [
+      "RE03"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": 17460609,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 17460609,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-06/Sturdy_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-06/Sturdy_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On June 12, 2023, Sturdy Finance was drained of ~$800K via a flashloan-funded read-only reentrancy attack on Balancer pools during oracle checks, inflating B-stETH-STABLE prices."
+  },
+  {
+    "case_id": "C175",
+    "name": "AzukiDAO",
+    "date": "2023-07-03",
+    "patterns": [
+      "IV04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 17593308,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 17593308,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/AzukiDAO_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/AzukiDAO_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 3-4, 2023, AzukiDAO's governance token claim contract was exploited via signature replay when the signatureClaimed mapping was never verified. The attacker replayed one valid signature across multiple transactions to steal approximately 1.79M BEAN tokens (~$68,000)."
+  },
+  {
+    "case_id": "C178",
+    "name": "Arcadia V1",
+    "date": "2023-07-10",
+    "patterns": [
+      "AC06",
+      "RE01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "optimism",
+    "fork_block": 106676494,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "optimism",
+        "block": 106676494,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/ArcadiaFi_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/ArcadiaFi_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 10, 2023, Arcadia Finance V1 vault was exploited via reentrancy in liquidation. Attacker registered a malicious contract as both router and whitelisted account, spoofing context to execute unauthorized withdrawals, draining ~$455-460K in LP tokens across Ethereum and Optimism."
+  },
+  {
+    "case_id": "C179",
+    "name": "Libertify",
+    "date": "2023-07-11",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "polygon",
+    "fork_block": 44941584,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "polygon",
+        "block": 44941584,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/Libertify_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/Libertify_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A reentrancy vulnerability in LibertiVault's deposit function allowed attackers to mint excess shares by re-entering before totalSupply was updated. The attacker used flash loans to deposit funds, called deposit() recursively, and claimed inflated rewards before the state was finalized."
+  },
+  {
+    "case_id": "C181",
+    "name": "Conic Finance",
+    "date": "2023-07-21",
+    "patterns": [
+      "RE03"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 17740954,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 17740954,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/Conic_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/Conic_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Conic Finance exploited twice on July 21, 2023 for ~$4.2M ($3.3M ETH Omnipool, $934K crvUSD Omnipool) via read-only reentrancy in CurveLPOracleV2. Price manipulation extracted value from asset pools; audit findings hadn't covered this contract."
+  },
+  {
+    "case_id": "C182",
+    "name": "Palmswap",
+    "date": "2023-07-24",
+    "patterns": [
+      "TA01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 30248637,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 30248637,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/Palmswap_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/Palmswap_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 24, 2023, Palmswap's PLP vault was exploited for $901,000. The attacker used flashloans to purchase USDP at 1:1, inflated the pool value, then redeemed at the manipulated 1:1.9 rate by exploiting incorrect exchange rate calculations in PlpManager."
+  },
+  {
+    "case_id": "C185",
+    "name": "Curve DEX",
+    "date": "2023-07-30",
+    "patterns": [
+      "RE05"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 17807829,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 17807829,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-07/Curve_exp02.sol",
+    "local": "benchmark/dfhl_pocs/2023-07/Curve_exp02.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 30, 2023, multiple Curve Finance pools were exploited via a Vyper 0.2.15/0.2.16/0.3.0 compiler bug in reentrancy guards. Attackers stole ~$61.7M across pETH-ETH, alETH-ETH, msETH-ETH, and others; ~68% was later recovered."
+  },
+  {
+    "case_id": "C188",
+    "name": "Earning.Farm",
+    "date": "2023-08-09",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 17875885,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 17875885,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-08/EarningFram_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-08/EarningFram_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On August 9, 2023 Earning.Farm (yield farming platform on Ethereum) was exploited for approximately $528,000-$540,000 via a reentrancy vulnerability in the withdraw() function where flawed share-burning logic allowed the attacker to reenter the contract and drain additional funds."
+  },
+  {
+    "case_id": "C191",
+    "name": "DAppSocial",
+    "date": "2023-09-02",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 18048982,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 18048982,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-09/DAppSocial_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-09/DAppSocial_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "DAppSocial's lockTokens() function lacked validation that tokens were actually transferred, allowing an attacker to call deposit and create_deposit_record without sending funds. The attacker deployed a helper contract, deposited 2 USDT, set lock duration to 0, and withdrew without depositing tokens, exploiting the broken balance check."
+  },
+  {
+    "case_id": "C193",
+    "name": "uniclyNFT",
+    "date": "2023-09-16",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 18133171,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 18133171,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-09/uniclyNFT_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-09/uniclyNFT_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A reentrancy vulnerability in uniclyNFT's PointFarm contract allowed an attacker to repeatedly call the deposit() function without proper state updates. The attacker minted rewards multiple times before the contract could update rewardDebt, draining uJENNY tokens through reentrancy into external calls."
+  },
+  {
+    "case_id": "C194",
+    "name": "WiseLending",
+    "date": "2023-10-13",
+    "patterns": [
+      "TA04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": 18342120,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 18342120,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-10/WiseLending_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-10/WiseLending_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "WiseLending was exploited through a flash loan attack that leveraged rounding errors in the _calculateShares function. The attacker used strategic deposits and withdrawals to artificially inflate share prices, with a white-hat MEV bot front-running the exploit to recover funds."
+  },
+  {
+    "case_id": "C199",
+    "name": "Onyx Protocol",
+    "date": "2023-11-01",
+    "patterns": [
+      "TA01",
+      "TA04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": 18476512,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 18476512,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-11/OnyxProtocol_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-11/OnyxProtocol_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On November 1, 2023, Onyx Protocol (Compound V2 fork) was exploited for $2.1M. An attacker used a 4,000 ETH flashloan, swapped to PEPE, and donated to inflate the new oPEPE market's exchange rate, exploiting rounding errors in redemption logic."
+  },
+  {
+    "case_id": "C200",
+    "name": "TrustPad",
+    "date": "2023-11-06",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 33260104,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 33260104,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-11/TrustPad_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-11/TrustPad_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "TrustPad's receiveUpPool() function on BNB Chain failed to verify msg.sender, allowing an attacker to repeatedly call the function and harvest pending rewards by manipulating lock periods through untrusted external calls."
+  },
+  {
+    "case_id": "C205",
+    "name": "GoodDollar",
+    "date": "2023-12-16",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 18802014,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 18802014,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-12/GoodDollar_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-12/GoodDollar_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "GoodDollar's reserve contract contained a reentrancy vulnerability that allowed an attacker to repeatedly call withdraw functions before state updates completed. The Protocol Guardians paused contracts and applied a 100% transaction fee to hacker-held tokens to discourage transfers."
+  },
+  {
+    "case_id": "C209",
+    "name": "Channels Finance",
+    "date": "2023-12-30",
+    "patterns": [
+      "TA05"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 34806205,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 34806205,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2023-12/ChannelsFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2023-12/ChannelsFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Channels Finance, a Compound V2 fork on BSC, suffered an inflation attack exploiting improper token accounting. The attacker manipulated the protocol's supply mechanics to mint unbacked tokens, draining approximately $320K."
+  },
+  {
+    "case_id": "C219",
+    "name": "Barley Finance",
+    "date": "2024-01-29",
+    "patterns": [
+      "TA05"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 19106654,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 19106654,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-01/BarleyFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-01/BarleyFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Barley Finance, a volatility farming protocol, was exploited on its wBARL pod contract that had been deployed just two days prior. The attacker minted over 10% of the total BARL supply in a single transaction, extracting approximately $130K in value. The vulnerability was in the newly deployed pod contract."
+  },
+  {
+    "case_id": "C221",
+    "name": "Affine Protocol",
+    "date": "2024-02-01",
+    "patterns": [
+      "IV02"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": 19132934,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 19132934,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-02/AffineDeFi_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-02/AffineDeFi_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "The Affine Protocol's flashloan callback failed to validate userData parameters from untrusted sources. Attackers exploited this to trigger the upgrade path and steal collateral assets."
+  },
+  {
+    "case_id": "C222",
+    "name": "DualPools",
+    "date": "2024-02-15",
+    "patterns": [
+      "TA04",
+      "TA03"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 36145771,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 36145771,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-02/DualPools_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-02/DualPools_exp.sol",
+    "test_functions": [
+      "testAttack"
+    ],
+    "description": "A precision truncation vulnerability in DualPools' share calculation allowed attackers to exchange 1.9999... dLINK for massive amounts of LINK by exploiting data truncation to 1 unit. Attackers then drained pools of WBNB, BTC, ETH, ADA, and BUSD."
+  },
+  {
+    "case_id": "C225",
+    "name": "Swarm Markets",
+    "date": "2024-02-22",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 19286456,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 19286456,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-02/SwarmMarkets_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-02/SwarmMarkets_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A vulnerability in Swarm Markets' xTokenWrapper contract allowed unauthorized access to withdraw assets. While a MEV bot intercepted most of the attacker's attempts, the first hacker secured 472.8K SMT plus DAI and USDC."
+  },
+  {
+    "case_id": "C233",
+    "name": "PrismaLST",
+    "date": "2024-03-28",
+    "patterns": [
+      "IV02"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": null,
+    "fork_tx": "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7",
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": null,
+        "tx": "0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7"
+      }
+    ],
+    "poc_path": "src/test/2024-03/Prisma_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-03/Prisma_exp.sol",
+    "test_functions": [
+      "test_exploit"
+    ],
+    "description": "Prisma Finance was exploited on March 28, 2024 via a flash loan attack on MigrateTroveZap. The onFlashLoan callback lacked origin validation, allowing the attacker to spoof migration logic and hijack troves, extracting 3,257.69 ETH (~$11.6M) in collateral."
+  },
+  {
+    "case_id": "C236",
+    "name": "Chainge Finance",
+    "date": "2024-04-15",
+    "patterns": [
+      "AC03",
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 37880387,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 37880387,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-04/ChaingeFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-04/ChaingeFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On April 15, 2024, ChaingeFinance on BSC was exploited via arbitrary external call in the swap function. Both the target contract and callData parameters were controllable, allowing attackers to execute unauthorized transferFrom calls on victim accounts, draining all approved tokens."
+  },
+  {
+    "case_id": "C242",
+    "name": "Pike V1",
+    "date": "2024-04-30",
+    "patterns": [
+      "AC05"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 19771058,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 19771058,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-04/PikeFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-04/PikeFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Pike upgraded spoke contracts with new dependencies that altered storage layout, particularly the 'initialized' variable. On April 30, 2024, this storage misalignment allowed attackers to upgrade contracts, bypass admin access, and withdraw funds. The second exploit involved 99,970 ARB, 64,126 OP, and 479.39 ETH."
+  },
+  {
+    "case_id": "C249",
+    "name": "MixedSwapRouter",
+    "date": "2024-05-31",
+    "patterns": [
+      "AC03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "arbitrum",
+    "fork_block": 216881055,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": 216881055,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-05/MixedSwapRouter_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-05/MixedSwapRouter_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "MixedSwapRouter on Arbitrum was exploited through an arbitrary external call vulnerability that allowed unauthorized token transfers from the protocol."
+  },
+  {
+    "case_id": "C255",
+    "name": "Minterest",
+    "date": "2024-07-15",
+    "patterns": [
+      "RE04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mantle",
+    "fork_block": 66416576,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mantle",
+        "block": 66416576,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-07/Minterest_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-07/Minterest_exp.sol",
+    "test_functions": [
+      "testExpolit"
+    ],
+    "description": "An attacker flash loaned USDY tokens, triggering a reentrancy attack during the transfer fallback function. Exchange rate updates executed immediately after borrow operations, allowing the attacker to manipulate rates and liquidate user positions for mETH and WETH."
+  },
+  {
+    "case_id": "C258",
+    "name": "Spectra Finance",
+    "date": "2024-07-24",
+    "patterns": [
+      "AC03",
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 20369956,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 20369956,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-07/Spectra_finance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-07/Spectra_finance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 24, 2024, Spectra Protocol's router contract was exploited for approximately $73,000 via an arbitrary call vulnerability in the execute function. The attacker crafted inputData to manipulate contract calls with arbitrary parameters, draining 188 quadrillion asdCRV tokens (inflated representation) from approved wallets."
+  },
+  {
+    "case_id": "C268",
+    "name": "WXETA",
+    "date": "2024-09-16",
+    "patterns": [
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 42284161,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 42284161,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-09/WXETA_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-09/WXETA_exp.sol",
+    "test_functions": [
+      "testPoC"
+    ],
+    "description": "On September 16, 2024, an attacker reinitialized the WXETA contract through its unguarded initialize function, granted themselves minting permissions, and drained USDT/WXETA liquidity pools for $110,000."
+  },
+  {
+    "case_id": "C274",
+    "name": "CoW",
+    "date": "2024-11-07",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 21135437,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 21135437,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-11/CoW_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-11/CoW_exp.sol",
+    "test_functions": [
+      "testPoC"
+    ],
+    "description": "On November 7, 2024, CoW Protocol on Ethereum was exploited through an access control vulnerability, resulting in approximately $59K in losses."
+  },
+  {
+    "case_id": "C278",
+    "name": "MainnetSettler",
+    "date": "2024-11-20",
+    "patterns": [
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 21230767,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 21230767,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-11/MainnetSettler_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-11/MainnetSettler_exp.sol",
+    "test_functions": [
+      "testPoC"
+    ],
+    "description": "On November 20, 2024, the MainnetSettler contract was exploited through an approval vulnerability that allowed arbitrary calls. Users with Hold token approvals to MainnetSettler had their tokens drained when attackers executed transferFrom calls, resulting in approximately $66K in losses."
+  },
+  {
+    "case_id": "C279",
+    "name": "Matez",
+    "date": "2024-11-21",
+    "patterns": [
+      "TA03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 44222631,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 44222631,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-11/Matez_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-11/Matez_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On November 21, 2024, the Matez protocol on BNB Chain was exploited via an integer truncation vulnerability in its arithmetic operations, resulting in approximately $80K in losses."
+  },
+  {
+    "case_id": "C281",
+    "name": "NFTG",
+    "date": "2024-11-26",
+    "patterns": [
+      "AC06",
+      "AC04"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 44348366,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 44348366,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2024-11/NFTG_exp.sol",
+    "local": "benchmark/dfhl_pocs/2024-11/NFTG_exp.sol",
+    "test_functions": [
+      "testPoC"
+    ],
+    "description": "On November 26, 2024, the NFTG protocol on BNB Chain suffered an access control vulnerability that allowed unauthorized fund extraction. The vulnerability was in the contract's access controls, permitting unauthorized callers to drain approximately $10K."
+  },
+  {
+    "case_id": "C288",
+    "name": "Mosca",
+    "date": "2025-01-06",
+    "patterns": [
+      "TA02"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 45519929,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 45519929,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-01/Mosca_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-01/Mosca_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Mosca is an on-chain MLM/membership program where users join by depositing USDT, BUSD, or USDC for internal credits to withdraw later. The exitProgram function had incomplete state resets\u2014only user.balance was zeroed after withdrawal but not user.balanceUSDT and user.balanceUSDC, enabling repeated withdrawals of the same funds from these alternate balance fields."
+  },
+  {
+    "case_id": "C299",
+    "name": "SIR",
+    "date": "2025-03-30",
+    "patterns": [
+      "AC05"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 22157899,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 22157899,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-03/LeverageSIR_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-03/LeverageSIR_exp.sol",
+    "test_functions": [
+      "testPoC"
+    ],
+    "description": "On March 30, 2025, SIR.trading on Ethereum was exploited for $355K via callback validation flaw. Vault contract's callback did not validate Uniswap pool address, allowing replacement with attacker-controlled address via transient storage manipulation (one of first Dencun-targeted exploits)."
+  },
+  {
+    "case_id": "C304",
+    "name": "Impermax V3",
+    "date": "2025-04-26",
+    "patterns": [
+      "TA06"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "base",
+    "fork_block": 29437438,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "base",
+        "block": 29437438,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-04/ImpermaxV3_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-04/ImpermaxV3_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On April 26, 2025, Impermax V3 on Base was exploited for $300K via fee accounting mismatch in collateral valuation. Attacker manipulated LP pool price ticks, accumulated fees, then overborrowed against LP collateral with incorrectly valued uncollected fees."
+  },
+  {
+    "case_id": "C312",
+    "name": "Meta Pool",
+    "date": "2025-06-17",
+    "patterns": [
+      "TA05"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 22722910,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 22722910,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-06/MetaPool_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-06/MetaPool_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On June 17, 2025, Meta Pool's ERC4626 vault contract on Ethereum was exploited via an unprotected mint() function in Staking.sol. An attacker called the public mint function to create 9,705 mpETH tokens (~$27M at face value) without depositing collateral, extracting only $130K due to low liquidity in affected pools."
+  },
+  {
+    "case_id": "C313",
+    "name": "Bankroll Network",
+    "date": "2025-06-19",
+    "patterns": [
+      "TA03",
+      "AC04"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 51715417,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 51715417,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-06/BankrollNetwork_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-06/BankrollNetwork_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On June 19, 2025, old BankrollStack contracts containing an integer underflow vulnerability in the sell() function were exploited. Attackers manipulated dividend accounting through lingering token approvals, draining funds from users who had previously interacted with the abandoned contracts."
+  },
+  {
+    "case_id": "C314",
+    "name": "Resupply",
+    "date": "2025-06-25",
+    "patterns": [
+      "TA01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 22785460,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 22785460,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-06/ResupplyFi_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-06/ResupplyFi_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On June 25, 2025, Resupply's newly-deployed (2 hours old) crcrvUSD vault on Ethereum was exploited. Attacker performed ERC4626 donation attack, minting 1 wei shares against 2,000 crvUSD, then deposited 1 wei collateral to borrow entire $9.6M vault through exchange rate rounding."
+  },
+  {
+    "case_id": "C317",
+    "name": "GMX V1 EVM",
+    "date": "2025-07-09",
+    "patterns": [
+      "RE01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "arbitrum",
+    "fork_block": 355878384,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": 355878384,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2025-07/gmx_exp.sol",
+    "local": "benchmark/dfhl_pocs/2025-07/gmx_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On July 9, 2025, GMX V1 perpetuals on Arbitrum suffered a $42M exploit through reentrancy in executeDecreaseOrder(). Attacker exploited the assumption that _account is an EOA, using a contract to reenter, manipulate short positions, inflate GLP price, and profit via redemptions; attacker returned funds July 12, keeping a $5M bounty."
+  },
+  {
+    "case_id": "C344",
+    "name": "Truebit",
+    "date": "2026-01-08",
+    "patterns": [
+      "TA03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 24191018,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 24191018,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-01/Truebit_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-01/Truebit_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Truebit Protocol suffered $26.44M exploit on January 8, 2026 from integer overflow in token purchase logic (Solidity 0.6.10 unpatched). Attacker minted TRU at negligible cost and sold to bonding-curve for ~$26M; TRU crashed 99.9%."
+  },
+  {
+    "case_id": "C350",
+    "name": "Curve LlamaLend",
+    "date": "2026-03-02",
+    "patterns": [
+      "TA01"
+    ],
+    "flash_loan": "explicit",
+    "chain": "mainnet",
+    "fork_block": null,
+    "fork_tx": "0xb93506af8f1a39f6a31e2d34f5f6a262c2799fef6e338640f42ab8737ed3d8a4",
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": null,
+        "tx": "0xb93506af8f1a39f6a31e2d34f5f6a262c2799fef6e338640f42ab8737ed3d8a4"
+      }
+    ],
+    "poc_path": "src/test/2026-03/Curve_LlamaLend_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-03/Curve_LlamaLend_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Attacker flash-loaned 10M USDC and 15,986 WETH from Morpho Blue to manipulate sDOLA vault exchange rate, triggering liquidations of 27 borrowers in sDOLA/crvUSD market for ~$240K profit. Oracle vulnerability: CryptoFromPoolVaultWAgg used sDOLA.convertToAssets() as spot price without atomic-manipulation protection."
+  },
+  {
+    "case_id": "C360",
+    "name": "BCE",
+    "date": "2026-03-23",
+    "patterns": [
+      "TA02"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 88215292,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 88215292,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-03/bce_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-03/bce_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "BCE token's flawed burn mechanism was exploited to manipulate AMM reserves via malicious contracts that triggered burns inside the PancakeSwap pool, distorting the BCE-USDT balance and enabling reserve extraction."
+  },
+  {
+    "case_id": "C363",
+    "name": "SquidMulticall",
+    "date": "2026-04-07",
+    "patterns": [
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "bsc",
+    "fork_block": 91122249,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 91122249,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-04/SquidMulticallAllowanceDrain_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-04/SquidMulticallAllowanceDrain_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "SquidMulticall exposes a permissionless run() function that executes arbitrary external calls with no access control. When users mistakenly approved tokens directly to SquidMulticall (instead of Squid Router), attackers could call run() with transferFrom() payloads to drain those approvals across multiple chains. A wallet with $623K in infinite approvals was compromised, resulting in $517K extracted."
+  },
+  {
+    "case_id": "C365",
+    "name": "SubQuery Network",
+    "date": "2026-04-12",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "base",
+    "fork_block": 44590468,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "base",
+        "block": 44590468,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-04/SubQuerySettings_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-04/SubQuerySettings_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "SubQuery Network Settings contract on Base was exploited on April 12, 2026 due to missing owner guard on functions, allowing attacker to drain 382.4M SQT from pooled staking, 272 individual staker wallets, RewardsBooster, and treasury across five transactions."
+  },
+  {
+    "case_id": "C375",
+    "name": "SquidRouterModule",
+    "date": "2026-05-04",
+    "patterns": [
+      "AC03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 25170474,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 25170474,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-05/SquidRouterModule_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-05/SquidRouterModule_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "SquidRouterModule, a third-party Gnosis Safe module for Squid Router, was exploited via a verification error in executeSameChainActions(). The function accepted a publicly available constant string as proof of message security. An attacker with this fixed string could impersonate Safe wallet owners and execute arbitrary calldata to drain 86 Gnosis Safe vaults over two hours, consolidating ~$3.2M worth into DAI."
+  },
+  {
+    "case_id": "C377",
+    "name": "Renegade",
+    "date": "2026-05-10",
+    "patterns": [
+      "AC02"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "arbitrum",
+    "fork_block": null,
+    "fork_tx": "0x0e494685ace16d372066c5b4db959b58ebac6d88166c2d9d618e0e421dc0c77e",
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": null,
+        "tx": "0x0e494685ace16d372066c5b4db959b58ebac6d88166c2d9d618e0e421dc0c77e"
+      }
+    ],
+    "poc_path": "src/test/2026-05/Renegade_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-05/Renegade_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On May 10, 2026, Renegade V1 on Arbitrum was exploited for $209K via unprotected initializer function and proxy version counter desynchronization. Attacker injected malicious logic via delegatecall to drain 27 ERC-20 tokens; whitehat recovered ~$190K within 45 minutes."
+  },
+  {
+    "case_id": "C385",
+    "name": "Fractal Protocol",
+    "date": "2026-05-24",
+    "patterns": [
+      "RE04",
+      "TA04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "arbitrum",
+    "fork_block": null,
+    "fork_tx": "0x20db78913a51c3b3aece860ea142c240f3f8fa3b5bbf533a3d1d48eed857e10f",
+    "forks": [
+      {
+        "chain": "arbitrum",
+        "block": null,
+        "tx": "0x20db78913a51c3b3aece860ea142c240f3f8fa3b5bbf533a3d1d48eed857e10f"
+      }
+    ],
+    "poc_path": "src/test/2026-05/FractalProtocol_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-05/FractalProtocol_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Fractal Protocol's USDF vault on Arbitrum was drained of 13,700 USDC.e via re-entrant flashloan attack. The attacker looped through Balancer V2 batchSwap callbacks to recursively call the vault's deposit and withdraw functions. The vault's tokenPrice accrued only once daily and its share arithmetic rounded favorably for the depositor, allowing each re-entrant round-trip to extract more than it put in."
+  },
+  {
+    "case_id": "C388",
+    "name": "TesseraDAO",
+    "date": "2026-06-01",
+    "patterns": [
+      "AC05"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "base",
+    "fork_block": 46175320,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "base",
+        "block": 46175320,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-05/TesseraSwap_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-05/TesseraSwap_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "An attacker gained control of TesseraDAO's core contract and used ownership privileges to mint 99M TSR tokens from nothing, swapping them for $2.49M USDT. The attacker reassigned roles, seized ownership, and drained the treasury by dumping the freshly-minted tokens on Uniswap before withdrawing through Tornado Cash. The exploit went undetected for 19 hours after the mint."
+  },
+  {
+    "case_id": "C393",
+    "name": "Lixir Finance",
+    "date": "2026-06-25",
+    "patterns": [
+      "IV03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 25391315,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 25391315,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-06/LixirPermitDrain_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-06/LixirPermitDrain_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "On June 25, 2026, Lixir Finance vaults were exploited via insufficient nonce validation in permit() function. Attacker reused a single non-owner signature across 41 calls on six vault clones to gain allowances and extract USDC, USDT, ETH, and LIX tokens."
+  },
+  {
+    "case_id": "C417",
+    "name": "Zentra Finance",
+    "date": "2026-09-09",
+    "patterns": [
+      "TA04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "citrea",
+    "fork_block": 12428144,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "citrea",
+        "block": 12428144,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-09/ZentraFinance_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-09/ZentraFinance_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Zentra\u2019s Aave V3-based lending implementation contained a boundary-condition accounting flaw in repayWithATokens. The attacker borrowed assets and requested repayment of the outstanding debt plus exactly one base unit. The debt-token path\u2019s ceil-rounding cleared the debt in full, while the aToken burn path\u2019s rounding safeguard reduced the required burn to the caller\u2019s available aToken balance. Because the attacker held no corresponding aTokens, the burn was reduced to zero. The Pool therefore recorded the debt as repaid without receiving equivalent value, allowing the attacker to withdraw the original flash-funded collateral while retaining the borrowed reserve assets. The sequence was repeated against ctUSD and USDC.e"
+  },
+  {
+    "case_id": "C419",
+    "name": "Bonfire",
+    "date": "2026-09-15",
+    "patterns": [
+      "AC04"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 122003953,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 122003953,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-09/BonfireSwap_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-09/BonfireSwap_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "BonfireSwap\u2019s public transfer path accepted a caller-supplied token owner address and passed it as the from address to BONFIRE\u2019s transferFrom without verifying that the caller was that owner or otherwise authorized by the owner. Because BONFIRE saw BonfireSwap itself as msg.sender, existing victim-to-BonfireSwap allowances authorized the transfers. The attacker repeatedly selected wallets with standing approvals, transferred their BONFIRE into the BONFIRE/WBNB PancakeSwap pair, and used the router\u2019s public skim path to collect the resulting excess before selling the harvested BONFIRE for BNB. No private key, admin privilege, flash loan, or PancakeSwap invariant failure was required"
+  },
+  {
+    "case_id": "C420",
+    "name": "Nimiq",
+    "date": "2026-09-16",
+    "patterns": [
+      "IV03"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "polygon",
+    "fork_block": 93930783,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "polygon",
+        "block": 93930783,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-09/Nimiq_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-09/Nimiq_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Nimiq\u2019s Polygon swap contracts served as OpenGSN forwarders while relying on their own preRelayedCall path to authenticate requests rather than independently verifying the user\u2019s signature inside execute(). An attacker registered an EIP-7702 EOA as an OpenGSN relay manager, relay worker and permissive paymaster, then selected Nimiq\u2019s HTLC handlers as the forwarders. This allowed forged open() requests purportedly originating from a partner liquidity wallet to reach the handlers without the expected signature validation. Because that wallet had existing token approvals to the handlers, HTLCs were opened using its USDC, USDT0 and USDC.e, with the attacker-controlled contract as recipient, and subsequently redeemed by the attacker"
+  },
+  {
+    "case_id": "C421",
+    "name": "Startale",
+    "date": "2026-09-16",
+    "patterns": [
+      "AC02",
+      "AC04"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 25987505,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 25987505,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-09/Startale_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-09/Startale_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "Attacker exploited Startale ERC-7579 smart-account initialization logic to take control of pre-funded counterfactual accounts as they were deployed. The initializeAccount(bytes) permitted an attacker-controlled bootstrap to execute via delegatecall, while an initialization authorization flag stored with transient storage remained set for the entire transaction. The attacker could therefore deploy a victim\u2019s pre-funded account and reinitialize it again in the same transaction with a malicious bootstrap, allowing its assets to be swept"
+  },
+  {
+    "case_id": "C422",
+    "name": "FlashLoopAdapter",
+    "date": "2026-10-01",
+    "patterns": [
+      "AC03"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 26098263,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 26098263,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-10/FlashLoopAdapter_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-10/FlashLoopAdapter_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "FlashLoopAdapter\u2019s open()/close() authorization trusted any caller whose isModuleEnabled() response returned true, allowing an attacker-controlled fake Safe to pass the check. The attacker then supplied each real victim Safe as swapRouter and encoded execTransactionFromModule(...) as arbitrary swapCalldata. Because FlashLoopAdapter was already an enabled module on those Safes, they accepted the calls and transferred or withdrew collateral to the attacker"
+  },
+  {
+    "case_id": "C423",
+    "name": "GoldPesa",
+    "date": "2026-10-02",
+    "patterns": [
+      "TA02"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "base",
+    "fork_block": 52078501,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "base",
+        "block": 52078501,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-10/GoldPesa_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-10/GoldPesa_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "GoldPesa\u2019s GPXHooks rebalanced protocol-owned GPX/USDC liquidity through Uniswap v4\u2019s shared PositionManager without ensuring its currency deltas were isolated and settled. An attacker created an unpaid WETH/USDC position within the same PoolManager unlock and then triggered GoldPesa\u2019s hourly rebalance. Because TAKE_PAIR operated on the PositionManager\u2019s net credit, GoldPesa\u2019s legitimate USDC credit offset the attacker\u2019s outstanding debt, allowing the attacker to burn their position and withdraw the resulting USDC. Uniswap v4 itself behaved as designed"
+  },
+  {
+    "case_id": "C424",
+    "name": "MakerDAO ETH-A Liquidation Keeper Bot",
+    "date": "2026-10-06",
+    "patterns": [
+      "AC01"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "mainnet",
+    "fork_block": 26131470,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 26131470,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-10/MakerDAOFlipKeeper_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-10/MakerDAOFlipKeeper_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "A dormant third-party MakerDAO ETH-A liquidation keeper had an unprotected drain routine that lacked ds-auth authorization. Any caller could invoke the function and provide the withdrawal recipient. The attacker triggered Flipper.deal() for four auctions the keeper had won in 2020, causing 200 WETH of previously unclaimed collateral to move through Vat.flux to the keeper, then used GemJoin.exit() to send it to an attacker-controlled recipient and unwrap it to ETH. MakerDAO\u2019s core contracts behaved as designed; the vulnerability was in the third-party keeper"
+  },
+  {
+    "case_id": "C425",
+    "name": "Set Protocol",
+    "date": "2026-10-06",
+    "patterns": [
+      "TA04",
+      "TA01"
+    ],
+    "flash_loan": "unconfirmed",
+    "chain": "mainnet",
+    "fork_block": 26131886,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "mainnet",
+        "block": 26131886,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-10/SetProtocol_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-10/SetProtocol_exp.sol",
+    "test_functions": [
+      "testExploit"
+    ],
+    "description": "ETHMACOAPY\u2019s actualizeFee() rounded redemption backing upward even when no fee was payable. Attackers donated collateral to trigger recalculation, temporarily acquired Set tokens, then redeemed them for more collateral than they contributed, with the difference coming from existing holders\u2019 backing. Two separate EOAs repeated the process across two transactions, draining approximately 8.11 WETH"
+  },
+  {
+    "case_id": "C430",
+    "name": "AlpsCon AI Trade Hub",
+    "date": "2026-10-19",
+    "patterns": [
+      "TA06"
+    ],
+    "flash_loan": "explicit",
+    "chain": "bsc",
+    "fork_block": 128315187,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 128315187,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-10/AlpsCon_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-10/AlpsCon_exp.sol",
+    "test_functions": [
+      "testWhitelistStillTrustsHardhatAccount",
+      "testExploit"
+    ],
+    "description": "AlpsCon AI Trade Hub\u2019s V7\u2013V9 contracts incorrectly applied accumulated historical profit-per-share values to balances imported from preceding versions, allowing newly deposited funds to claim rewards accrued before the deposits existed. The attacker used a flash loan to create temporary ALPS service credits and exploited the accounting flaw to extract USDC. The attack was facilitated by an authorization whitelist containing a publicly known Hardhat test account, which the attacker used through EIP-7702 delegation"
+  },
+  {
+    "case_id": "C439",
+    "name": "Biswap V3",
+    "date": "2026-11-24",
+    "patterns": [
+      "TA02"
+    ],
+    "flash_loan": "poc_evidence",
+    "chain": "bsc",
+    "fork_block": 135526419,
+    "fork_tx": null,
+    "forks": [
+      {
+        "chain": "bsc",
+        "block": 135526419,
+        "tx": null
+      }
+    ],
+    "poc_path": "src/test/2026-11/BiswapPoolV3_exp.sol",
+    "local": "benchmark/dfhl_pocs/2026-11/BiswapPoolV3_exp.sol",
+    "test_functions": [
+      "testExploit",
+      "testNegativeControl"
+    ],
+    "description": "An attacker exploited a liquidity accounting flaw in Biswap V3's burn() function on BSC. When both withdrawal components at the current price point evaluated to zero due to rounding, the function skipped decrementing active liquidity. By repeatedly burning their position, the attacker removed the underlying liquidity while leaving phantom liquidity recorded in the pool, which was then exploited through a subsequent swap to extract approximately $51K"
+  }
+]
