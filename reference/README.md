@@ -97,6 +97,8 @@ project root (this repository)
     │   ├── case-notes.md         # compact C001–C453 mechanism lookup
     │   ├── pattern-case-evidence.md # per-pattern primary-case evidence tables
     │   └── deep-dives.md         # 22 worked incident breakdowns (one per card)
+    ├── research/
+    │   └── protocol-targets-and-prevalence.md # external 2025–2026 prevalence + vertical-targeting memo
     ├── data/
     │   ├── defillama_hacks.json  # raw DeFiLlama hacks snapshot (1,438 entries; 1,054 DeFi Protocol)
     │   ├── dfhl_tree.json        # DeFiHackLabs file index used for PoC matching
@@ -271,6 +273,17 @@ Every case C001–C453 has a one-line mechanism note in
 [`cases/pattern-case-evidence.md`](cases/pattern-case-evidence.md). `scripts/validate.py`
 enforces this coverage. These named statistics and evidence files are reference-only and
 never part of the blind bundle.
+
+## External research: prevalence and protocol targets
+
+[`research/protocol-targets-and-prevalence.md`](research/protocol-targets-and-prevalence.md)
+collects 2025–2026 external research on how common the four classes are in audits versus
+realized exploits, and which protocol types are most targeted. Key takeaways: access
+control, input validation, and accounting/logic are common audit categories; reentrancy is
+uncommon in audit counts (~0.4–2.1%) but remains a high-tail risk; lending, DEX/AMM, and
+yield vaults dominate incident frequency and finding density, while bridges, perps, and
+stablecoin/treasury systems concentrate larger losses and access/validation risk. This is
+reference-only context, not part of the 453-case dataset or the blind bundle.
 
 ## Notes
 
